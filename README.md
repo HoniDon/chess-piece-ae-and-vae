@@ -55,8 +55,8 @@ merging the matching piece/color classes:
 ```python
 from prepare_data import load_data
 
-((x_train, y_train), (x_test, y_test), class_names) = load_data()
-print(x_train.shape, x_test.shape)  # (N, 128, 128, 1), float32 in [0, 1]
+((x_train, y_train), (x_test, y_test), class_names) = load_data(image_size=64)
+print(x_train.shape, x_test.shape)  # (N, 64, 64, 1), float32 in [0, 1]
 print(class_names)  # 12 piece/color labels
 
 # For a convolutional autoencoder, target equals input:
@@ -65,3 +65,10 @@ model.fit(x_train, x_train, validation_data=(x_test, x_test), ...)
 
 The returned `y_train` and `y_test` contain numeric piece/color labels for
 analysis; AE/VAE targets should still be `x_train` and `x_test` themselves.
+
+Run `python ae.py` to compare latent dimensions 2, 4, 8, and 16 over 50 epochs.
+It saves one text-free 2 × 10 original/reconstruction sheet per class and
+latent dimension under `results/ae/latent_2/`, `results/ae/latent_4/`,
+`results/ae/latent_8/`, and `results/ae/latent_16/`. The overall MSE comparison
+is in `results/ae/latent_dimension_mse.csv`; VAE results can be kept separately
+under `results/vae/`.

@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 
-def load_data(data_dir="data/generated", test_fraction=0.1, seed=42):
+def load_data(data_dir="data/generated", test_fraction=0.1, seed=42, image_size=128):
     """Return ((x_train, y_train), (x_test, y_test), class_names).
 
     Expects data_dir/style/class_name/*.png, as written by generate_dataset.py.
@@ -47,7 +47,7 @@ def load_data(data_dir="data/generated", test_fraction=0.1, seed=42):
 
     def read_png(path):
         with Image.open(path) as image:
-            image = image.convert("L").resize((128, 128), Image.Resampling.LANCZOS)
+            image = image.convert("L").resize((image_size, image_size), Image.Resampling.LANCZOS)
             return np.asarray(image, dtype=np.float32) / 255.0
 
     x_train = np.stack([read_png(path) for path in train_paths])[..., np.newaxis]
