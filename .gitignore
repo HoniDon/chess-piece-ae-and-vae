@@ -163,7 +163,7 @@ cython_debug/
 #.idea/
 
 /.idea/.gitignore
-/data/raw/*
+/data/raw/
 /data/generated/
 /.idea/chess-piece-ae-and-vae.iml
 /.idea/misc.xml
@@ -171,3 +171,4 @@ cython_debug/
 /.idea/inspectionProfiles/profiles_settings.xml
 /.idea/vcs.xml
 /.idea/workspace.xml
+/results/
