@@ -72,3 +72,10 @@ latent dimension under `results/ae/latent_2/`, `results/ae/latent_4/`,
 `results/ae/latent_8/`, and `results/ae/latent_16/`. The overall MSE comparison
 is in `results/ae/latent_dimension_mse.csv`; VAE results can be kept separately
 under `results/vae/`.
+
+Run `python vae.py` for the matching VAE experiment. It uses the same data
+split, latent dimensions, epochs, and 2 × 10 class sheets as the AE, and also
+saves samples decoded from the standard-normal prior. A 10-epoch KL warmup lets
+the model first learn reconstruction, then gradually applies the prior penalty.
+VAE outputs go to `results/vae/`. If the AE results exist, it also writes
+`results/latent_dimension_comparison.csv` with both models' test MSE values.
