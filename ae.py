@@ -46,7 +46,7 @@ def build_autoencoder(latent_dim):
     return encoder, autoencoder
 
 
-((x_train, y_train), (x_test, y_test), class_names) = load_data(image_size=IMAGE_SIZE)
+((x_train, _), (x_test, y_test), class_names) = load_data(image_size=IMAGE_SIZE)
 print("Train/test:", x_train.shape, x_test.shape)
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -65,7 +65,7 @@ for latent_dim in LATENT_DIMS:
     encoder, autoencoder = build_autoencoder(latent_dim)
     history = autoencoder.fit(
         x_train, x_train,
-        validation_data=(x_test, x_test),
+        validation_split=0.1,
         epochs=EPOCHS,
         batch_size=BATCH_SIZE,
         shuffle=True,

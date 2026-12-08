@@ -45,6 +45,10 @@ def load_data(data_dir="data/generated", test_fraction=0.1, seed=42, image_size=
         y_test.extend([label] * test_count)
         y_train.extend([label] * (len(files) - test_count))
 
+    train_pairs = list(zip(train_paths, y_train))
+    rng.shuffle(train_pairs)
+    train_paths, y_train = map(list, zip(*train_pairs))
+
     def read_png(path):
         with Image.open(path) as image:
             image = image.convert("L").resize((image_size, image_size), Image.Resampling.LANCZOS)

@@ -104,7 +104,7 @@ def build_vae(latent_dim):
 
 
 tf.keras.utils.set_random_seed(42)
-((x_train, y_train), (x_test, y_test), class_names) = load_data(image_size=IMAGE_SIZE)
+((x_train, _), (x_test, y_test), class_names) = load_data(image_size=IMAGE_SIZE)
 print("Train/test:", x_train.shape, x_test.shape)
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -123,7 +123,7 @@ for latent_dim in LATENT_DIMS:
     encoder, decoder, vae = build_vae(latent_dim)
     history = vae.fit(
         x_train, x_train,
-        validation_data=(x_test, x_test),
+        validation_split=0.1,
         epochs=EPOCHS,
         batch_size=BATCH_SIZE,
         shuffle=True,
@@ -137,13 +137,13 @@ for latent_dim in LATENT_DIMS:
         verbose=2,
     )
 
-    z_mean, z_log_var, _ = encoder.predict(x_test, batch_size=BATCH_SIZE, verbose=0)
+    z_mean, _, _ = encoder.predict(x_test, batch_size=BATCH_SIZE, verbose=0)
     reconstructed = decoder.predict(z_mean, batch_size=BATCH_SIZE, verbose=0)
     test_mse = float(np.mean((x_test - reconstructed) ** 2))
     vae_mse.append(test_mse)
     print(f"Latent dimension {latent_dim}: test reconstruction MSE = {test_mse:.6f}")
 
-    # Text-free 2 x 10 input/reconstruction sheets, using the same examples as AE.
+    # Text-free 2 x 10 input/reconstruction sheets
     output_dir = RESULTS_DIR / f"latent_{latent_dim}"
     output_dir.mkdir(exist_ok=True)
     for label, name in enumerate(class_names):
