@@ -164,6 +164,7 @@ cython_debug/
 
 /.idea/.gitignore
 /data/raw/*
+/data/generated/
 /.idea/chess-piece-ae-and-vae.iml
 /.idea/misc.xml
 /.idea/modules.xml
