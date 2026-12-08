@@ -46,11 +46,22 @@ The same seed and options reproduce the same dataset. Re-running with fewer
 images per class removes surplus numbered PNGs left by this script. The SVG
 files are expected to be named `wK.svg`, `bK.svg`, and so on for each style.
 
-For PyTorch, point `ImageFolder` at one style at a time, for example:
+## Prepare arrays for an AE or VAE
+
+Combine all styles into one dataset and make a seeded 90/10 split within each
+style/class folder. This keeps all styles represented in train and test while
+merging the matching piece/color classes:
 
 ```python
-from torchvision.datasets import ImageFolder
+from prepare_data import load_data
 
-dataset = ImageFolder("data/generated/alpha")
-print(dataset.classes)  # 12 labels such as black_bishop and white_pawn
+((x_train, y_train), (x_test, y_test), class_names) = load_data()
+print(x_train.shape, x_test.shape)  # (N, 128, 128, 1), float32 in [0, 1]
+print(class_names)  # 12 piece/color labels
+
+# For a convolutional autoencoder, target equals input:
+model.fit(x_train, x_train, validation_data=(x_test, x_test), ...)
 ```
+
+The returned `y_train` and `y_test` contain numeric piece/color labels for
+analysis; AE/VAE targets should still be `x_train` and `x_test` themselves.
